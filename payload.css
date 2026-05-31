@@ -22,10 +22,13 @@ body {
 
 .hazard-container {
     text-align: center;
-    padding: 20px;
+    padding: 30px;
     border: 2px solid #ff0000;
     box-shadow: 0 0 20px #ff0000;
     background: rgba(20, 0, 0, 0.9);
+    width: 90%;
+    max-width: 700px;
+    margin: 20px auto;
 }
 
 .warning-icon {
@@ -239,4 +242,71 @@ h1 {
 @keyframes popIn {
     from { transform: scale(0.5); opacity: 0; }
     to { transform: scale(1); opacity: 1; }
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 20px 10px;
+    }
+    
+    .hazard-container {
+        padding: 20px 15px;
+        width: 95%;
+    }
+    
+    h1 {
+        font-size: 26px;
+        letter-spacing: 2px;
+    }
+    
+    .warning-icon {
+        font-size: 50px;
+    }
+    
+    .status-msg {
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
+    
+    .blink-slow {
+        font-size: 32px;
+    }
+    
+    .paragraph-warning h1 {
+        font-size: 18px;
+    }
+    
+    .paragraph-warning p {
+        font-size: 13px;
+    }
+    
+    .timer-box p {
+        font-size: 12px;
+    }
+    
+    .timer-box h1 {
+        font-size: 24px;
+    }
+    
+    .input-wrapper {
+        flex-direction: column;
+        width: 100%;
+        gap: 12px;
+    }
+    
+    .decrypt-section input {
+        width: 100%;
+        padding: 12px;
+    }
+    
+    .decrypt-section button {
+        width: 100%;
+        padding: 12px;
+    }
+}
+
+@media (max-width: 400px) {
+    .fake-popup {
+        width: 280px;
+    }
 }

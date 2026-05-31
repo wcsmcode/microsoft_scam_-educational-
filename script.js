@@ -8,9 +8,22 @@ document.addEventListener("DOMContentLoaded", () => {
   const username = localStorage.getItem("inputname");
 
   if (username) {
-    document.getElementById("username").textContent = username;
+    const userElement = document.getElementById("username");
+    if (userElement) userElement.textContent = username;
   } else {
-    document.getElementById("username").textContent = "Sign in";
+    const userElement = document.getElementById("username");
+    if (userElement) userElement.textContent = "Sign in";
+  }
+
+  // Mobile Menu Toggle
+  const menuToggle = document.getElementById("menuToggle");
+  const navLinks = document.getElementById("navLinks");
+
+  if (menuToggle && navLinks) {
+    menuToggle.addEventListener("click", () => {
+      menuToggle.classList.toggle("active");
+      navLinks.classList.toggle("active");
+    });
   }
 });
 
@@ -23,11 +36,6 @@ function checkauth(){
   else{
     window.location.href="./login.html"
   }
-}
-
-function toggleMenu() {
-    const nav = document.getElementById('navLinks');
-    nav.classList.toggle('active');
 }
 
 
@@ -128,9 +136,10 @@ function spawnErrorPopup() {
     const popup = document.createElement('div');
     popup.className = 'fake-popup';
 
-    // 2. Chọn ngẫu nhiên vị trí
-    const x = Math.random() * (window.innerWidth - 350);
-    const y = Math.random() * (window.innerHeight - 150);
+    // 2. Chọn ngẫu nhiên vị trí đảm bảo không vượt quá mép màn hình
+    const popupWidth = window.innerWidth < 400 ? 280 : 350;
+    const x = Math.max(10, Math.random() * Math.max(10, window.innerWidth - popupWidth - 20));
+    const y = Math.max(10, Math.random() * Math.max(10, window.innerHeight - 180));
     popup.style.left = x + 'px';
     popup.style.top = y + 'px';
 

@@ -16,29 +16,48 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 16px 48px;
+    padding: 14px 40px;
+    font-size: 14px;
+    background: white;
     border-bottom: 1px solid #eee;
+    position: relative;
 }
 
-.navbar nav a {
-    margin: 0 12px;
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.nav-links a {
     text-decoration: none;
     color: #000;
     font-size: 14px;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover {
+    text-decoration: underline;
+    color: #0067b8;
 }
 
 .logo {
     font-weight: 600;
     font-size: 20px;
-    width: 100px;   /* Adjust width as needed */
-    height: auto;   /* Maintain aspect ratio */
-    display: block; /* Optional: remove inline spacing */
-
+    width: 108px;
+    height: auto;
+    display: block;
 }
-.nav-left {
-  display: flex;
-  align-items: center;
-  gap: 8px; /* space between image and text */
+
+.logo-link {
+    display: flex;
+    align-items: center;
 }
 
 /* .microsoft{
@@ -135,22 +154,13 @@ footer {
     stroke: #000;
 }
 
-.navbar {
-    display: flex;
-    justify-content: space-between;
-    padding: 14px 40px;
-    font-size: 14px;
-    background: white;
-}
-
-.nav-left a,
-.nav-right a {
-    margin-right: 18px;
-    text-decoration: none;
-    color: #000;
-}
-
 .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.nav-right-links {
     display: flex;
     align-items: center;
     gap: 16px;
@@ -417,107 +427,138 @@ p {
 }
 
 /* Responsive cho Mobile */
-/* --- Desktop Style giữ nguyên của mày --- */
-.menu-toggle, .mobile-search { display: none; } /* Mặc định ẩn trên desktop */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 22px;
+    height: 18px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 1001;
+    padding: 0;
+}
 
-/* --- Responsive cho Mobile (Giống ảnh mày gửi) --- */
+.menu-toggle .bar {
+    width: 100%;
+    height: 2px;
+    background-color: #000;
+    transition: all 0.3s ease;
+}
+
 @media (max-width: 860px) {
     .navbar {
-        padding: 10px 15px;
-        position: relative;
+        padding: 14px 20px;
     }
-
-    .nav-left {
-        width: 100%;
+    
+    .menu-toggle {
         display: flex;
-        justify-content: flex-start;
-        gap: 15px;
     }
-
-    /* Hiện nút menu và search bên trái */
-    .menu-toggle, .mobile-search {
-        display: block;
-        background: none;
-        border: none;
-        font-size: 20px;
-        cursor: pointer;
-    }
-
-    /* Đưa Logo vào giữa tuyệt đối bằng Order và Margin */
-    .logo-link {
-        order: 2;
-        margin: 0 auto; /* Đẩy ra giữa */
-        transform: translateX(-20px); /* Bù trừ cho cụm icon bên trái */
-    }
-
-    .logo { width: 80px; }
-
-    /* Ẩn các chữ rườm rà */
-    .hide-mobile { display: none; }
-
-    /* Menu dọc khi bấm nút 3 gạch */
+    
     .nav-links {
-        display: none; 
+        display: none; /* hidden by default */
+        flex-direction: column;
         position: absolute;
         top: 100%;
         left: 0;
         width: 100%;
         background: #f2f2f2;
-        flex-direction: column;
+        padding: 20px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
         z-index: 1000;
-        border-bottom: 2px solid #ddd;
+        gap: 15px;
+        border-top: 1px solid #e5e5e5;
     }
-
-    .nav-links.active { display: flex; }
-
-    .nav-links a {
-        padding: 15px 20px;
-        margin: 0;
-        border-bottom: 1px solid #e6e6e6;
-        width: 100%;
+    
+    .nav-links.active {
+        display: flex;
     }
-
-    /* Cụm bên phải */
-    .nav-right {
-        gap: 10px;
+    
+    .nav-right-links {
+        display: none; /* hide lesser actions on mobile */
     }
-    /* ======= hero ======== */
+    
+    /* When active, transform hamburger to 'X' */
+    .menu-toggle.active .bar:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+    .menu-toggle.active .bar:nth-child(2) {
+        opacity: 0;
+    }
+    .menu-toggle.active .bar:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+}
+
+@media (max-width: 768px) {
     .hero {
-        /* 1. Thiết lập chiều cao cố định cho phần ảnh trên mobile */
-        height: 300px; 
-        min-height: 300px;
-        
-        /* 2. Quan trọng: Dùng cover để ảnh phóng to kín bề ngang */
-        background-size: cover; 
-        
-        /* 3. Đẩy ảnh sang trái: 
-           giá trị đầu tiên là chiều ngang (ví dụ 80% để đẩy phần bên phải của ảnh ra giữa)
-        */
-        background-position: 80% center; 
-
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 0;
-        background-repeat: no-repeat;
+        min-height: 350px;
+        background-position: center;
+        background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url("https://cdn-dynmedia-1.microsoft.com/is/image/microsoftcorp/Highlight-Hero-Windows11-GlobalLaunch:VP5-1920x600") no-repeat center center/cover;
+        text-align: center;
+        justify-content: center;
+        padding: 40px 20px;
     }
-
+    
     .hero-text {
-        /* 4. Đẩy chữ xuống dưới ảnh */
-        padding: 20px 6%;
-        background: #fff; /* Nền trắng cho phần chữ */
-        color: #000; /* Đổi màu chữ sang đen vì nền giờ là trắng */
-        width: 100%;
-        margin-top: 250px; /* Đẩy chữ xuống một khoảng bằng chiều cao ảnh */
+        max-width: 100%;
     }
-
+    
     .hero h1 {
         font-size: 28px;
-        color: #000; /* Đổi màu h1 cho dễ đọc */
-        margin-bottom: 10px;
+    }
+    
+    .icons-links {
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: space-evenly;
+    }
+    
+    .body-section {
+        justify-content: center; /* Căn giữa nội dung trên điện thoại */
+        padding: 40px 20px;
+        text-align: center;
+        min-height: 400px;
+        height: auto;
+        /* Tăng độ tối nền trên mobile để dễ đọc chữ */
+        background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                    url('https://cdn-dynmedia-1.microsoft.com/is/image/microsoftcorp/Highlight-PC-SMB-OneNote:VP5-1596x600') 
+                    no-repeat center center/cover;
+    }
+    
+    .content-wrapper {
+        margin-left: 0;
+        max-width: 100%;
+    }
+    
+    .content-wrapper h2 {
+        font-size: 1.8rem;
+    }
+    
+    .content-wrapper p {
+        margin-left: auto;
+        margin-right: auto;
+        font-size: 1rem;
+    }
+    
+    .footer-top {
+        grid-template-columns: repeat(2, 1fr); /* 2 cột trên mobile */
     }
 
-    .hero-p-title {
-        color: #616161;
-        margin-bottom: 20px;
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .footer-legal {
+        gap: 12px;
+        line-height: 2;
+    }
+}
+
+@media (max-width: 480px) {
+    .footer-top {
+        grid-template-columns: 1fr; /* 1 cột trên điện thoại nhỏ */
     }
 }
