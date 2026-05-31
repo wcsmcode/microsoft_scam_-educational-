@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="5vLlLME2VF0NJjsOxmqqdkx78PxTqlJf6wSexr8KHSQ" />
+    <title>Microsoft Store - Office 2026</title>
+    <link rel="icon" type="image/png" href="https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Microsoft_icon.svg/960px-Microsoft_icon.svg.png"/>
+    <link rel="stylesheet" href="./store.css">
+</head>
+<body>
+
+    <header class="store-header">
+        <div class="header-content">
+            <div class="header-left">
+                <img src="https://uhf.microsoft.com/images/microsoft/RE1Mu3b.png" alt="Microsoft" class="store-logo" onclick = "goToHomePage()">
+                <span>|</span>
+                <span class="store-title">Store</span>
+            </div>
+            <div class="header-right">
+                <input type="text" placeholder="Tìm kiếm ứng dụng, trò chơi..." class="search-bar">
+            </div>
+        </div>
+    </header>
+
+    <main class="store-main">
+        <section class="app-hero">
+            <div class="app-icon-container">
+                <img src="https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/Link-List-Icons-Microsoft-365?wid=120&hei=120" alt="Office 2026 Icon" class="app-icon">
+            </div>
+            <div class="app-info">
+                <h1>Microsoft Office 2026</h1>
+                <p class="developer" onclick="window.location.href='microsoft.com'">Microsoft Corporation</p>
+                <div class="app-meta">
+                    <span class="rating">4.8 ⭐</span>
+                    <span class="category">Năng suất</span>
+                    <span class="age">PEGI 3</span>
+                </div>
+                <div class="action-buttons">
+                    <button class="btn-install" onclick="startDownload()">Tải xuống</button>
+                    <button class="btn-wishlist">♡</button>
+                    <button class="btn-share">🔗</button>
+                </div>
+                <p class="disclaimer">Cung cấp các giao dịch mua trong ứng dụng</p>
+            </div>
+        </section>
+
+        <section class="gallery">
+            <h2>Ảnh chụp màn hình</h2>
+            <div class="screenshot-track">
+                <div class="screenshot-item">
+                    <img src="https://images-eds-ssl.xboxlive.com/image?url=4oC4sv_bJvWDI6IfdKzt1gPFbpp2gwS3ujZfmPhCBrXHCSGhQgrRvaX606RYwAFOb1yk8B9w1_7jOzBEKvwM7SkxGncuZ2dstKxAIPtPOxk-&h=380" alt="Screenshot 1">
+                </div>
+                <div class="screenshot-item">
+                    <img src="https://images-eds-ssl.xboxlive.com/image?url=4oC4sv_bJvWDI6IfdKzt1gPFbpp2gwS3ujZfmPhCBrXHCSGhQgrRvaX606RYwAFOhCcuKWAAJueQFnUs0ekZ3IX6okS4nJnipPcXjxkLKzlpWzAtgxP6GvstEnlWPhKE&h=380" alt="Screenshot 2">
+                </div>
+                <div class="screenshot-item">
+                    <img src="https://images-eds-ssl.xboxlive.com/image?url=4oC4sv_bJvWDI6IfdKzt1gPFbpp2gwS3ujZfmPhCBrXHCSGhQgrRvaX606RYwAFOuhYpQw_v7_yZMg1b2eIMrmm4jR2S8Xc7sgTMcfVjKg8HkJM1kVoRg2IICft9ciwL&h=380" alt="Screenshot 3">
+                </div>
+                <!-- <div class="tutorial-vid">
+                    <video controls width="400" height="251">
+                        <source src="VIDEO CUA MAY" type="video/mp4">
+                        Trình duyệt của bạn không hỗ trợ thẻ video.
+                    </video>
+                </div> -->
+            </div>
+        </section>
+
+        <section class="description">
+            <h2>Mô tả</h2>
+            <p>
+                Microsoft Office 2026 là bộ ứng dụng năng suất hàng đầu thế giới dành cho Windows. 
+                Phiên bản mới nhất tích hợp Copilot AI giúp bạn soạn thảo văn bản, phân tích dữ liệu 
+                và thiết kế bản thuyết trình nhanh hơn bao giờ hết.
+            
+            <span id="dots">...</span>
+
+            <span id="more-text">
+                Ngoài ra, giao diện người dùng đã được thiết kế lại hoàn toàn theo phong cách Fluent Design mới, 
+                giúp tối ưu hóa trải nghiệm trên cả màn hình cảm ứng và chuột. 
+                Hỗ trợ làm việc nhóm thời gian thực mượt mà hơn với Microsoft Teams được tích hợp sâu vào hệ thống. 
+            </span>
+            <button onclick="toggleReadMore()" id="myBtn" class="read-more">Đọc thêm</button>
+        </p>
+        </section>
+
+        <section class="requirements">
+            <h2>Yêu cầu hệ thống</h2>
+            <div class="req-grid">
+                <div class="req-item"><strong>HĐH:</strong> Windows 10 phiên bản 19041.0 trở lên</div>
+                <div class="req-item"><strong>Kiến trúc:</strong> x64</div>
+                <div class="req-item"><strong>Bộ nhớ:</strong> 8 GB (Khuyên dùng 16 GB)</div>
+            </div>
+        </section>
+    </main>
+
+    <script src = "./script.js"></script>
+</body>
+</html>
